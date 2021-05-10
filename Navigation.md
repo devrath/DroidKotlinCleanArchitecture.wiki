@@ -14,28 +14,4 @@ There are `2` types of navigation in android
 
 * If we are following the `multiple activities` approach then better to have a `navigator class` to encapsulate the `navigation invoking` part, we can inject this class in all the `activities` and use the instance to access the invoking method for the `activity`. 
 
-_**Define the navigation class that can be injected**_
-
-`@Singleton`
-`class Navigator @Inject constructor(private val authenticator: Authenticator) {`
-
-    `fun showMain(context: Context) {`
-        `when (authenticator.userLoggedIn()) {`
-            `true -> showMovies(context)`
-            `false -> showLogin(context)`
-        `}`
-    `}`
-
-    `private fun showLogin(context: Context) = context.startActivity(LoginActivity.callingIntent(context))`
-
-    `private fun showMovies(context: Context) = context.startActivity(MoviesActivity.callingIntent(context))`
-
-    `class Extras(val transitionSharedElement: View)`
-`}`
-
-and 
-
-https://gist.github.com/devrath/9d73a74ace7fd7197d604867dbe05202
-
-
-
+`Ex`: _**Define the navigation class that can be injected**_ Then inject in the activities and use the reference.
