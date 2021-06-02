@@ -6,4 +6,4 @@
 
 ## Screens present in the project 
 * Login Screen 
-* List of Movies 
+* Movies list Screen
